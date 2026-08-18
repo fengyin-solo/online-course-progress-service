@@ -27,14 +27,14 @@ func CanTransitionCourse(from, to string) bool {
 }
 
 type Course struct {
-	ID          string    `json:"id"`
-	InstructorID string   `json:"instructor_id"`
-	Title       string    `json:"title"`
-	Category    string    `json:"category"`
-	Price       int64     `json:"price"`
-	Status      string    `json:"status"`
-	CreatedAt   time.Time `json:"created_at"`
-	UpdatedAt   time.Time `json:"updated_at"`
+	ID           string    `json:"id"`
+	InstructorID string    `json:"instructor_id"`
+	Title        string    `json:"title"`
+	Category     string    `json:"category"`
+	Price        int64     `json:"price"`
+	Status       string    `json:"status"`
+	CreatedAt    time.Time `json:"created_at"`
+	UpdatedAt    time.Time `json:"updated_at"`
 }
 
 func (c *Course) Validate() error {
@@ -86,7 +86,7 @@ func (f CourseFilter) Match(c *Course) bool {
 	if f.MinPrice > 0 && c.Price < f.MinPrice {
 		return false
 	}
-	if f.MaxPrice > 0 && c.Price > f.MaxPrice {
+	if f.MaxPrice > 0 && c.Price < f.MaxPrice {
 		return false
 	}
 	return true

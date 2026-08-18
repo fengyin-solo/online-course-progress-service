@@ -5,9 +5,9 @@ import (
 )
 
 type CourseReport struct {
-	CourseID      string  `json:"course_id"`
-	Title         string  `json:"title"`
-	EnrollmentCount int   `json:"enrollment_count"`
+	CourseID        string  `json:"course_id"`
+	Title           string  `json:"title"`
+	EnrollmentCount int     `json:"enrollment_count"`
 	AvgRating       float64 `json:"avg_rating"`
 	CompletionRate  float64 `json:"completion_rate"`
 }
@@ -21,16 +21,16 @@ type InstructorReport struct {
 }
 
 type GlobalStats struct {
-	StudentCount     int   `json:"student_count"`
-	InstructorCount  int   `json:"instructor_count"`
-	CourseCount      int   `json:"course_count"`
-	TotalEnrollment  int   `json:"total_enrollment"`
-	TotalRevenue     int64 `json:"total_revenue"`
+	StudentCount    int   `json:"student_count"`
+	InstructorCount int   `json:"instructor_count"`
+	CourseCount     int   `json:"course_count"`
+	TotalEnrollment int   `json:"total_enrollment"`
+	TotalRevenue    int64 `json:"total_revenue"`
 }
 
 type ExportSummary struct {
-	Global   GlobalStats        `json:"global"`
-	Courses  []CourseReport     `json:"courses"`
+	Global      GlobalStats        `json:"global"`
+	Courses     []CourseReport     `json:"courses"`
 	Instructors []InstructorReport `json:"instructors"`
 }
 
