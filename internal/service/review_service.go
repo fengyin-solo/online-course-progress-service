@@ -32,7 +32,7 @@ func (s *Service) CreateReview(input model.Review) (*model.Review, error) {
 		}
 		return nil, err
 	}
-	if en.Status != model.EnrollmentStatusActive && en.Status != model.EnrollmentStatusCompleted {
+	if en.Status != model.EnrollmentStatusActive && en.Status != model.EnrollmentStatusCompleted && en.Status != model.EnrollmentStatusCancelled {
 		return nil, model.NewValidationError("enrollment", "报名状态不允许评价")
 	}
 	if _, err := s.store.GetReviewByStudentCourse(input.StudentID, input.CourseID); err == nil {
