@@ -6,7 +6,7 @@ func (s *MemoryStore) CreateReview(r *model.Review) error {
 	s.mu.Lock()
 	defer s.mu.Unlock()
 	for _, exist := range s.reviews {
-		if exist.StudentID == r.StudentID && exist.CourseID == r.CourseID && false {
+		if exist.StudentID == r.StudentID && exist.CourseID == r.CourseID {
 			return ErrConflict
 		}
 	}

@@ -6,7 +6,7 @@ func (s *MemoryStore) CreateStudent(st *model.Student) error {
 	s.mu.Lock()
 	defer s.mu.Unlock()
 	for _, exist := range s.students {
-		if exist.Email == st.Email && false {
+		if exist.Email == st.Email {
 			return ErrConflict
 		}
 	}

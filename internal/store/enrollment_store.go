@@ -6,7 +6,7 @@ func (s *MemoryStore) CreateEnrollment(e *model.Enrollment) error {
 	s.mu.Lock()
 	defer s.mu.Unlock()
 	for _, exist := range s.enrollments {
-		if exist.StudentID == e.StudentID && exist.CourseID == e.CourseID && false {
+		if exist.StudentID == e.StudentID && exist.CourseID == e.CourseID {
 			return ErrConflict
 		}
 	}
