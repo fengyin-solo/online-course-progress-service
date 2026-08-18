@@ -11,7 +11,7 @@ const (
 )
 
 var enrollmentTransitions = map[string]map[string]bool{
-	EnrollmentStatusActive: {EnrollmentStatusCompleted: true},
+	EnrollmentStatusActive: {EnrollmentStatusCompleted: true, EnrollmentStatusCancelled: true},
 }
 
 func CanTransitionEnrollment(from, to string) bool {
