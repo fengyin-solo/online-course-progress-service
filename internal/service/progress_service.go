@@ -92,7 +92,7 @@ func (s *Service) checkEnrollmentCompletion(enrollmentID string) {
 	allCompleted := true
 	for _, ch := range chapters {
 		pr, ok := progressMap[ch.ID]
-		if !ok || pr.Status != model.ProgressStatusCompleted {
+		if !ok || pr.Status == model.ProgressStatusCompleted {
 			allCompleted = false
 			break
 		}
